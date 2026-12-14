@@ -36,7 +36,7 @@
 <body>
 <div id="ar"></div>
 
-<div id="intro" class="overlay">
+<div id="intro" class="overlay hidden">
   <img src="assets/logo_ivory.png" alt="ingida">
   <p>More than a wallet,<br>a lifestyle.</p>
   <button class="btn" id="start">Bring it to life</button>
@@ -275,11 +275,17 @@ async function runAR() {
   renderer.setAnimationLoop(time => { exp.update(time); renderer.render(scene, camera); });
 }
 
-if (PREVIEW) runPreview();
-else $('start').addEventListener('click', async () => {
+async function startAR() {
   $('intro').classList.add('hidden');
-  try { await runAR(); } catch (e) { console.error(e); $('err').style.display = 'flex'; }
-});
+  try { await runAR(); }
+  catch (e) {
+    console.error(e);
+    // Browser needs a tap before it will open the camera: show one button, then retry.
+    $('intro').classList.remove('hidden');
+    $('start').onclick = async () => { $('intro').classList.add('hidden'); try { await runAR(); } catch (e2) { console.error(e2); $('err').style.display = 'flex'; } };
+  }
+}
+if (PREVIEW) runPreview(); else startAR();
 </script>
 </body>
 </html>
