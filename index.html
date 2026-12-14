@@ -261,9 +261,9 @@ async function buildExperience() {
     const k = easeOut(Math.min(1, t / 1.1));
     // rise out of the card with one full turn, then float and sway so the sides show
     pivot.position.z = 0.02 + (BASE_Z - 0.02) * k + Math.sin(t * 1.5) * 0.018 * k;
-    pivot.scale.setScalar(Math.max(0.001, 0.3 + 0.7 * k));
+    pivot.scale.setScalar(Math.max(0.001, (0.3 + 0.7 * k) * 1.1));
     const spin = (1 - k) * Math.PI * 2;
-    pivot.rotation.set(0.32 * k - 0.05 * Math.sin(t * 0.8), spin + Math.sin(t * 0.6) * 0.55 * k, Math.sin(t * 0.5) * 0.04);
+    pivot.rotation.set(-0.12 * k + 0.03 * Math.sin(t * 0.8), spin + Math.sin(t * 0.6) * 0.28 * k, Math.sin(t * 0.5) * 0.02);
     shadow.material.opacity = k * 0.9;
     shadow.scale.setScalar(0.8 + 0.2 * k + Math.sin(t * 1.5) * 0.03);
     root.updateMatrixWorld(true);
