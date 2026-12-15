@@ -42,7 +42,7 @@
   <button class="btn" id="start">Bring it to life</button>
 </div>
 
-<div id="hint" class="overlay"><div class="frame"></div><span>Point at the front of the card</span></div>
+<div id="hint" class="overlay"><div class="frame"></div><span>Point at the poster</span></div>
 
 <div id="err" class="overlay">
   <p style="color:var(--sand);letter-spacing:.12em;line-height:1.8">The camera couldn't start.<br>Open this page in Safari or Chrome and allow camera access.</p>
@@ -68,7 +68,8 @@ const LINKS = {
 };
 
 /* Target is 1 unit wide, 600/1050 = 0.571 tall. x right, y up, z out of the card. */
-const CARD_H = 600 / 1050;
+const CARD_H = 1.5;            // poster is 24 x 36 (2:3)
+const PHONE_Y = -0.13;         // centre of the printed phone on the poster
 
 await document.fonts.load('600 40px "DM Sans"');
 
@@ -208,17 +209,17 @@ async function buildPhone() {
 
 async function buildExperience() {
   const root = new THREE.Group();
-  const lift = new THREE.Group(); root.add(lift);
+  const lift = new THREE.Group(); lift.position.y = PHONE_Y; root.add(lift);
 
   // contact shadow on the card
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6),
     new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
-  shadow.position.set(0, -0.02, 0.003); root.add(shadow);
+  shadow.position.set(0, PHONE_Y - 0.02, 0.003); root.add(shadow);
 
   const phone = await buildPhone();
   const { SW, SH, FZ } = phone.userData;
   const pivot = new THREE.Group(); pivot.add(phone); lift.add(pivot);
-  const BASE_Z = 0.78, PS = 1.65;   // how far it floats toward the viewer, and phone size
+  const BASE_Z = 0.40, PS = 1.05;   // how far it floats toward the viewer, and phone size
 
   // callouts: [text, side, labelY, labelZ, screen point (u,v from top-left of the app screenshot)]
   const callouts = [
@@ -231,10 +232,11 @@ async function buildExperience() {
   const labels = [];
   const lineMat = new THREE.LineBasicMaterial({ color: IVORY, transparent: true, opacity: 0.95, depthTest: false, toneMapped: false });
   const tmp = new THREE.Vector3();
-  for (const [text, side, ly, lz, [u, v]] of callouts) {
-    const pill = makePill(text, 0.046, { border: CREAM });
+  for (let [text, side, ly, lz, [u, v]] of callouts) {
+    ly = ly * PS / 1.65; lz = BASE_Z + 0.06 + (lz - 0.84) * PS / 1.65;
+    const pill = makePill(text, 0.040, { border: CREAM });
     pill.material.depthTest = false; pill.renderOrder = 21;
-    const px = side * (SW * PS / 2 - 0.11 + pill.userData.width / 2);   // overlaps the phone edge, floats in front
+    const px = side * (SW * PS / 2 - 0.07 + pill.userData.width / 2);   // overlaps the phone edge, floats in front
     pill.position.set(px, ly, lz);
     // point on the screen, in phone space (screenshot sits below the added status bar)
     const imgTop = SH / 2 - SH * (0.166 * 900 / (1770 + 0.166 * 900));
@@ -305,12 +307,12 @@ async function runPreview() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e4da); scene.environment = setupRenderer(renderer);
   const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 50);
   const holder = new THREE.Group(); scene.add(holder);
-  const cardTex = new THREE.TextureLoader().load('assets/target.png'); cardTex.colorSpace = THREE.SRGBColorSpace;
+  const cardTex = new THREE.TextureLoader().load('assets/target.jpg'); cardTex.colorSpace = THREE.SRGBColorSpace;
   const card = new THREE.Mesh(new THREE.PlaneGeometry(1, CARD_H), new THREE.MeshBasicMaterial({ map: cardTex, toneMapped: false }));
   holder.add(card);
   const exp = await buildExperience(); holder.add(exp.root); exp.show();
   holder.rotation.x = -0.55;
-  const fit = innerWidth / innerHeight < 0.8 ? 3.7 : 1.9;
+  const fit = innerWidth / innerHeight < 0.8 ? 4.2 : 2.6;
   camera.position.set(0, 0.05, fit);
   window.__previewAt = (ms, yaw = 0) => { holder.rotation.z = 0; holder.rotation.y = yaw; exp.update(ms); renderer.render(scene, camera); };
   const params = new URLSearchParams(location.search);
