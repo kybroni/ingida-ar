@@ -40,6 +40,11 @@
 
 <div id="hint" class="overlay"></div>
 
+<div id="bar">
+  <a href="https://www.ingida.com" target="_blank" rel="noopener">Waitlist</a>
+  <a href="https://instagram.com/ingida.bet" target="_blank" rel="noopener">Instagram</a>
+  <a href="contact.vcf" download="Kybroni-ingida.vcf">Save contact</a>
+</div>
 <div id="err" class="overlay">
   <p style="color:var(--sand);letter-spacing:.12em;line-height:1.8">The camera couldn't start.<br>Open this page in Safari or Chrome and allow camera access.</p>
   <a class="btn" href="https://www.ingida.com" style="text-decoration:none;margin-top:24px">Visit ingida.com</a>
@@ -353,7 +358,7 @@ async function runAR() {
   scene.environment = setupRenderer(renderer);
   const anchor = mindar.addAnchor(0);
   const exp = await buildExperience(); anchor.group.add(exp.root);
-  anchor.onTargetFound = () => { exp.show(); $('hint').style.opacity = 0;  };
+  anchor.onTargetFound = () => { exp.show(); $('hint').style.opacity = 0; $('bar').classList.add('show'); };
   anchor.onTargetLost = () => { exp.hide(); $('hint').style.opacity = 1; };
   await mindar.start();
   $('hint').style.opacity = 1;
