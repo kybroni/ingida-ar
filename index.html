@@ -211,7 +211,7 @@ async function buildExperience() {
   const phone = await buildPhone();
   const { SW, SH, FZ } = phone.userData;
   const pivot = new THREE.Group(); pivot.add(phone); lift.add(pivot);
-  const BASE_Z = 0.40, PS = 1.05;   // how far it floats toward the viewer, and phone size
+  const BASE_Z = 0.80, PS = 1.55;   // how far it floats toward the viewer, and phone size
 
   // callouts: [text, side, labelY, labelZ, screen point (u,v from top-left of the app screenshot)]
   const callouts = [
@@ -225,7 +225,7 @@ async function buildExperience() {
   const tmp = new THREE.Vector3();
   for (let [text, side, ly, lz, [u, v]] of callouts) {
     ly = ly * PS / 1.65; lz = BASE_Z + 0.06 + (lz - 0.84) * PS / 1.65;
-    const pill = makePill(text, 0.040, { border: CREAM });
+    const pill = makePill(text, 0.046, { border: CREAM });
     pill.material.depthTest = false; pill.renderOrder = 21;
     const px = side * (SW * PS / 2 - 0.07 + pill.userData.width / 2);   // overlaps the phone edge, floats in front
     pill.position.set(px, ly, lz);
