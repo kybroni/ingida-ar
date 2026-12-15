@@ -19,9 +19,11 @@
   #hint { pointer-events:none; justify-content:flex-end; padding-bottom:72px; opacity:0; }
   #hint .frame { position:absolute; top:50%; left:50%; width:78vw; max-width:420px; aspect-ratio:1.75; transform:translate(-50%,-50%); border:2px solid rgba(246,244,240,.75); border-radius:18px; }
   #hint span { background:rgba(17,37,66,.85); padding:12px 20px; border-radius:999px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; }
-  #bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:6px; justify-content:center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); z-index:11; opacity:0; transform:translateY(20px); transition:.4s; pointer-events:none; }
+  #bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:12px; justify-content:center; align-items:center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); z-index:11; opacity:0; transform:translateY(20px); transition:.4s; pointer-events:none; }
   #bar.show { opacity:1; transform:none; pointer-events:auto; }
-  #bar a { flex:1; max-width:130px; white-space:nowrap; text-align:center; text-decoration:none; background:var(--navy); color:var(--ivory); border:1px solid var(--cream); border-radius:999px; padding:12px 4px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+  #bar a { display:flex; align-items:center; justify-content:center; text-decoration:none; background:var(--ivory); color:var(--navy); border-radius:999px; box-shadow:0 4px 14px rgba(5,12,25,.25); }
+  #bar a.ic { width:52px; height:52px; flex:none; }
+  #bar a.sc { height:52px; padding:0 22px; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
   #err { display:none; background:var(--navy); }
   .hidden { opacity:0 !important; pointer-events:none !important; }
 </style>
@@ -41,10 +43,10 @@
 <div id="hint" class="overlay"></div>
 
 <div id="bar">
-  <a href="https://instagram.com/ingida.bet" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://www.tiktok.com/@ingida.bet" target="_blank" rel="noopener">TikTok</a>
-  <a href="https://www.linkedin.com/company/ingida" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="contact.vcf" download="Kybroni-ingida.vcf">Save contact</a>
+  <a class="ic" href="https://instagram.com/ingida.bet" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+  <a class="ic" href="https://www.tiktok.com/@ingida.bet" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="17.5" r="3"/><path d="M11.5 17.5V4l5 2.5"/></svg></a>
+  <a class="ic" href="https://www.linkedin.com/company/ingida" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="3.4" height="10.5" rx="1.7"/><circle cx="5.7" cy="5.6" r="1.7"/><path d="M10.5 20V9.5h3v1.6a3.6 3.6 0 0 1 6.5 2.2V20h-3.4v-6.2a1.6 1.6 0 0 0-3.2 0V20z"/></svg></a>
+  <a class="sc" href="contact.vcf" download="Kybroni-ingida.vcf">Save contact</a>
 </div>
 <div id="err" class="overlay">
   <p style="color:var(--sand);letter-spacing:.12em;line-height:1.8">The camera couldn't start.<br>Open this page in Safari or Chrome and allow camera access.</p>
