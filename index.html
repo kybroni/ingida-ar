@@ -51,6 +51,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+const ICONS = ['dine','stay','shop','explore','events'].map(n => 'assets/icons/' + n + '.png');
 const NAVY = '#112542', CREAM = '#B3A578', IVORY = '#F6F4F0';
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 const LINKS = {
@@ -211,7 +212,24 @@ async function buildExperience() {
   const phone = await buildPhone();
   const { SW, SH, FZ } = phone.userData;
   const pivot = new THREE.Group(); pivot.add(phone); lift.add(pivot);
+
   const BASE_Z = 0.80, PS = 1.55;   // how far it floats toward the viewer, and phone size
+  // orbit of brand icons floating above the phone
+  const orbit = new THREE.Group();
+  const ORX = 0.46, ORZ = 0.20;
+  orbit.position.set(0, 0.70 * PS / 2 + 0.13, BASE_Z);
+  orbit.rotation.x = 0.28;
+  const ringPts = new THREE.EllipseCurve(0, 0, ORX, ORZ).getPoints(120).map(p => new THREE.Vector3(p.x, 0, p.y));
+  const ringMat = new THREE.LineBasicMaterial({ color: CREAM, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPts), ringMat);
+  orbit.add(ring);
+  const loader = new THREE.TextureLoader();
+  const icons = ICONS.map((src, i) => {
+    const tex = loader.load(src); tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false }));
+    sp.scale.setScalar(0.10); sp.userData.a0 = i / ICONS.length * Math.PI * 2; orbit.add(sp); return sp;
+  });
+  lift.add(orbit);
 
   // callouts: [text, side, labelY, labelZ, screen point (u,v from top-left of the app screenshot)]
   const callouts = [
@@ -260,6 +278,16 @@ async function buildExperience() {
     pivot.rotation.set(-0.12 * k + 0.03 * Math.sin(t * 0.8), spin + Math.sin(t * 0.6) * 0.28 * k, Math.sin(t * 0.5) * 0.02);
     shadow.material.opacity = k * 0.9;
     shadow.scale.setScalar(0.8 + 0.2 * k + Math.sin(t * 1.5) * 0.03);
+    const ok = Math.min(1, Math.max(0, (t - 0.9) / 0.8));
+    ringMat.opacity = 0.55 * ok;
+    orbit.position.y = 0.70 * PS / 2 + 0.13 + Math.sin(t * 1.5) * 0.02;
+    icons.forEach(sp => {
+      const a = sp.userData.a0 + t * 0.35;
+      sp.position.set(Math.cos(a) * ORX, 0, Math.sin(a) * ORZ);
+      const front = 0.55 + 0.45 * Math.sin(a);           // brighter and bigger at the front of the ring
+      sp.material.opacity = ok * (0.45 + 0.55 * front);
+      sp.scale.setScalar(0.08 + 0.04 * front);
+    });
     root.updateMatrixWorld(true);
     labels.forEach((L, i) => {
       const a = Math.min(1, Math.max(0, (t - 1.1 - i * 0.12) / 0.4));
