@@ -19,9 +19,9 @@
   #hint { pointer-events:none; justify-content:flex-end; padding-bottom:72px; opacity:0; }
   #hint .frame { position:absolute; top:50%; left:50%; width:78vw; max-width:420px; aspect-ratio:1.75; transform:translate(-50%,-50%); border:2px solid rgba(246,244,240,.75); border-radius:18px; }
   #hint span { background:rgba(17,37,66,.85); padding:12px 20px; border-radius:999px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; }
-  #bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:8px; justify-content:center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); z-index:11; opacity:0; transform:translateY(20px); transition:.4s; pointer-events:none; }
+  #bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:6px; justify-content:center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); z-index:11; opacity:0; transform:translateY(20px); transition:.4s; pointer-events:none; }
   #bar.show { opacity:1; transform:none; pointer-events:auto; }
-  #bar a { flex:1; max-width:150px; text-align:center; text-decoration:none; background:var(--navy); color:var(--ivory); border:1px solid var(--cream); border-radius:999px; padding:12px 6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  #bar a { flex:1; max-width:130px; white-space:nowrap; text-align:center; text-decoration:none; background:var(--navy); color:var(--ivory); border:1px solid var(--cream); border-radius:999px; padding:12px 4px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
   #err { display:none; background:var(--navy); }
   .hidden { opacity:0 !important; pointer-events:none !important; }
 </style>
@@ -41,8 +41,9 @@
 <div id="hint" class="overlay"></div>
 
 <div id="bar">
-  <a href="https://www.ingida.com" target="_blank" rel="noopener">Waitlist</a>
   <a href="https://instagram.com/ingida.bet" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@ingida.bet" target="_blank" rel="noopener">TikTok</a>
+  <a href="https://www.linkedin.com/company/ingida" target="_blank" rel="noopener">LinkedIn</a>
   <a href="contact.vcf" download="Kybroni-ingida.vcf">Save contact</a>
 </div>
 <div id="err" class="overlay">
