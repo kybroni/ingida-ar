@@ -36,24 +36,16 @@
 <body>
 <div id="ar"></div>
 
-<div id="intro" class="overlay hidden">
-  <img src="assets/logo_ivory.png" alt="ingida">
-  <p>More than a wallet,<br>a lifestyle.</p>
-  <button class="btn" id="start">Bring it to life</button>
-</div>
+<div id="intro" class="overlay hidden"><img src="assets/logo_ivory.png" alt="ingida"></div>
 
-<div id="hint" class="overlay"><div class="frame"></div><span>Point at the poster</span></div>
+<div id="hint" class="overlay"></div>
 
 <div id="err" class="overlay">
   <p style="color:var(--sand);letter-spacing:.12em;line-height:1.8">The camera couldn't start.<br>Open this page in Safari or Chrome and allow camera access.</p>
   <a class="btn" href="https://www.ingida.com" style="text-decoration:none;margin-top:24px">Visit ingida.com</a>
 </div>
 
-<div id="bar">
-  <a href="https://www.ingida.com" target="_blank" rel="noopener">Waitlist</a>
-  <a href="https://instagram.com/ingida.bet" target="_blank" rel="noopener">Instagram</a>
-  <a href="contact.vcf" download="Kybroni-ingida.vcf">Save contact</a>
-</div>
+
 
 <script type="module">
 import * as THREE from 'three';
@@ -334,7 +326,7 @@ async function runAR() {
   scene.environment = setupRenderer(renderer);
   const anchor = mindar.addAnchor(0);
   const exp = await buildExperience(); anchor.group.add(exp.root);
-  anchor.onTargetFound = () => { exp.show(); $('hint').style.opacity = 0; $('bar').classList.add('show'); };
+  anchor.onTargetFound = () => { exp.show(); $('hint').style.opacity = 0;  };
   anchor.onTargetLost = () => { exp.hide(); $('hint').style.opacity = 1; };
   await mindar.start();
   $('hint').style.opacity = 1;
@@ -348,7 +340,7 @@ async function startAR() {
     console.error(e);
     // Browser needs a tap before it will open the camera: show one button, then retry.
     $('intro').classList.remove('hidden');
-    $('start').onclick = async () => { $('intro').classList.add('hidden'); try { await runAR(); } catch (e2) { console.error(e2); $('err').style.display = 'flex'; } };
+    $('intro').onclick = async () => { $('intro').classList.add('hidden'); try { await runAR(); } catch (e2) { console.error(e2); $('err').style.display = 'flex'; } };
   }
 }
 if (PREVIEW) runPreview(); else startAR();
