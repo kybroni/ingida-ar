@@ -211,29 +211,30 @@ async function buildExperience() {
   const lift = new THREE.Group(); root.add(lift);
 
   // contact shadow on the card
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.42),
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6),
     new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, -0.02, 0.003); root.add(shadow);
 
   const phone = await buildPhone();
   const { SW, SH, FZ } = phone.userData;
   const pivot = new THREE.Group(); pivot.add(phone); lift.add(pivot);
-  const BASE_Z = 0.46;
+  const BASE_Z = 0.78, PS = 1.65;   // how far it floats toward the viewer, and phone size
 
   // callouts: [text, side, labelY, labelZ, screen point (u,v from top-left of the app screenshot)]
   const callouts = [
-    ['UNLOCK EXCLUSIVE DEALS',   -1,  0.30, 0.50, [0.50, 0.30]],
-    ['SCAN · PAY · EARN',        -1,  0.04, 0.40, [0.19, 0.66]],
-    ['REDEEM ACROSS THE NETWORK',-1, -0.24, 0.52, [0.50, 0.86]],
-    ['PAY WITH TELEBIRR',         1,  0.18, 0.42, [0.40, 0.66]],
-    ['EARN ON EVERYDAY SPENDS',   1, -0.10, 0.52, [0.81, 0.66]],
+    ['EXCLUSIVE DEALS',          -1,  0.46, 0.86, [0.50, 0.30]],
+    ['SCAN · PAY · EARN',        -1,  0.06, 0.84, [0.19, 0.66]],
+    ['REDEEM ANYWHERE',          -1, -0.42, 0.88, [0.50, 0.86]],
+    ['PAY WITH TELEBIRR',         1,  0.28, 0.84, [0.40, 0.66]],
+    ['EARN EVERYDAY',             1, -0.16, 0.88, [0.81, 0.66]],
   ];
   const labels = [];
   const lineMat = new THREE.LineBasicMaterial({ color: IVORY, transparent: true, opacity: 0.95, depthTest: false, toneMapped: false });
   const tmp = new THREE.Vector3();
   for (const [text, side, ly, lz, [u, v]] of callouts) {
-    const pill = makePill(text, 0.038, { border: CREAM });
-    const px = side * (SW / 2 + 0.09 + pill.userData.width / 2);
+    const pill = makePill(text, 0.046, { border: CREAM });
+    pill.material.depthTest = false; pill.renderOrder = 21;
+    const px = side * (SW * PS / 2 - 0.11 + pill.userData.width / 2);   // overlaps the phone edge, floats in front
     pill.position.set(px, ly, lz);
     // point on the screen, in phone space (screenshot sits below the added status bar)
     const imgTop = SH / 2 - SH * (0.166 * 900 / (1770 + 0.166 * 900));
@@ -260,8 +261,8 @@ async function buildExperience() {
     const t = (time - state.t0) / 1000;
     const k = easeOut(Math.min(1, t / 1.1));
     // rise out of the card with one full turn, then float and sway so the sides show
-    pivot.position.z = 0.02 + (BASE_Z - 0.02) * k + Math.sin(t * 1.5) * 0.018 * k;
-    pivot.scale.setScalar(Math.max(0.001, (0.3 + 0.7 * k) * 1.1));
+    pivot.position.z = 0.02 + (BASE_Z - 0.02) * k + Math.sin(t * 1.5) * 0.02 * k;
+    pivot.scale.setScalar(Math.max(0.001, (0.3 + 0.7 * k) * PS));
     const spin = (1 - k) * Math.PI * 2;
     pivot.rotation.set(-0.12 * k + 0.03 * Math.sin(t * 0.8), spin + Math.sin(t * 0.6) * 0.28 * k, Math.sin(t * 0.5) * 0.02);
     shadow.material.opacity = k * 0.9;
