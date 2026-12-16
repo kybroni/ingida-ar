@@ -184,14 +184,14 @@ function buildFlower(slug) {
   const stand = new T.Group(); stand.add(spin);
   stand.rotation.x = Math.PI / 2;        // flower grows out of the card (+z)
   const size = 0.95 / (cy + half);        // tallest point ~0.95 card-widths above the card
-  stand.position.set(0, -0.06, 0);
+  stand.position.set(0, 0.11, 0);
   const holder = new T.Group(); holder.add(stand);
   // soft shadow on the card
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(20,30,20,.55)'); gr.addColorStop(1, 'rgba(20,30,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   const shadow = new T.Mesh(new T.PlaneGeometry(0.42, 0.28), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false }));
-  shadow.position.set(0, -0.06, 0.002); holder.add(shadow);
+  shadow.position.set(0, 0.11, 0.002); holder.add(shadow);
   // lights (r160 uses physical units, so the original intensities are scaled by π)
   holder.add(new T.HemisphereLight(0xfff6ea, 0x39402a, 0.42 * Math.PI));
   const L = (col, i, x, y, z) => { const l = new T.DirectionalLight(col, i * Math.PI); l.position.set(x, -z, y); holder.add(l); };
