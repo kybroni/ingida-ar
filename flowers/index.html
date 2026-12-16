@@ -50,7 +50,7 @@
 <div id="noflower" class="overlay hidden">
   <h2>Find your flower first</h2>
   <p>Play the ingida quest to discover<br>which Ethiopian flower you are.</p>
-  <a class="btn" id="questBtn" href="https://www.ingida.com/quest?lang=en">Play the quest</a>
+  <a class="btn" id="questBtn" href="quest/">Play the quest</a>
 </div>
 
 <div id="tap" class="overlay hidden"><p style="letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--sand)">Tap to open the camera</p></div>
@@ -78,7 +78,7 @@ const FLOWERS = {
   'sedum':           { builder:'epidendrum',  en:'Sedum',           am:'ሴደም',        sci:'Sedum epidendrum' },
   'milk-thistle':    { builder:'thistle',     en:'Milk Thistle',    am:'አሜከላ',       sci:'Silybum marianum' },
 };
-const QUIZ = 'https://www.ingida.com/quest?lang=en';
+const QUIZ = 'https://kybroni.github.io/ingida-ar/flowers/';
 const KEY = 'ingida_flower';
 const params = new URLSearchParams(location.search);
 const PREVIEW = params.has('preview');
@@ -298,7 +298,7 @@ async function runAR() {
 }
 
 if (!slug) {
-  $('noflower').classList.remove('hidden');                // no result yet: send them to the quest
+  location.replace('quest/' + location.search);            // no flower yet: play the quest first
 } else if (PREVIEW) {
   runPreview();
 } else {
