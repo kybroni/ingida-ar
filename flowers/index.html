@@ -21,14 +21,14 @@
   #tap { background:var(--navy); }
   #hint { pointer-events:none; justify-content:flex-end; padding-bottom:200px; }
   #hint span { background:rgba(17,37,66,.85); padding:12px 20px; border-radius:999px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; }
-  #name { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%,10px); z-index:11; width:min(86%,340px); border-radius:18px; padding:10px; text-align:center; background:none; color:#fff; font:15px Georgia,serif; opacity:0; transition:.6s; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.45); }
+  #name { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%,10px); z-index:11; width:min(86%,340px); border-radius:18px; padding:10px; text-align:center; background:none; color:#112542; font:15px Georgia,serif; opacity:0; transition:.6s; pointer-events:none; text-shadow:0 0 3px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7); }
   #name.show { opacity:1; transform:translate(-50%,0); }
-  #name img { height:34px; display:block; margin:0 auto 6px; filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
+  #name img { height:34px; display:block; margin:0 auto 6px; filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.6)); }
   #name h1 { font-weight:400; margin:0; font-size:20px; font-family:Georgia,"Noto Serif Ethiopic",serif; }
   #name i { display:block; }
   #name .ctl { display:flex; gap:10px; margin-top:8px; align-items:center; pointer-events:auto; }
-  #name button { font:inherit; color:#fff; text-shadow:inherit; background:rgba(0,0,0,.18); border:1px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); border-radius:30px; padding:5px 12px; white-space:nowrap; }
-  #name input { flex:1; min-width:0; accent-color:#fff; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+  #name button { font:inherit; color:#112542; text-shadow:inherit; background:rgba(255,255,255,.35); border:1px solid #112542; box-shadow:0 0 8px rgba(255,255,255,.6); border-radius:30px; padding:5px 12px; white-space:nowrap; }
+  #name input { flex:1; min-width:0; accent-color:#112542; filter:drop-shadow(0 0 3px rgba(255,255,255,.8)); }
   #bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:12px; justify-content:center; align-items:center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); z-index:11; opacity:0; transform:translateY(20px); transition:.4s; pointer-events:none; }
   #bar.show { opacity:1; transform:none; pointer-events:auto; }
   #bar a { display:flex; align-items:center; justify-content:center; text-decoration:none; background:var(--ivory); color:var(--navy); border-radius:999px; box-shadow:0 4px 14px rgba(5,12,25,.25); }
