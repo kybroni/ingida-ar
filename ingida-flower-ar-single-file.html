@@ -1,4 +1,59 @@
 <!DOCTYPE html>
+<!--
+=====================================================================
+ INGIDA FLOWER AR  —  developer notes for plugging into ingida.com
+=====================================================================
+ This one file is the whole thing: camera AR (MindAR + three.js from
+ cdn.jsdelivr.net), all six 3D flowers, bloom animation, 360° touch
+ spin / tilt / pinch zoom, card target and fonts are all inside it.
+ No other files needed.
+
+ 1) HOST IT
+    Upload this file to the site, e.g.  https://www.ingida.com/ar/index.html
+    Must be served over HTTPS (camera access requires it).
+
+ 2) CONNECT THE QUEST
+    When a guest finishes the quest and signs up, send them here
+    with their flower in the URL:
+
+      window.location.href = 'https://www.ingida.com/ar/?flower=' + flower;
+
+    flower must be one of these six IDs:
+      adey-abeba       Adey Abeba        አደይ አበባ      Bidens macroptera
+      abyssinian-lily  Abyssinian Lily   የአቢሲኒያ ሊሊ   Crinum abyssinicum
+      highland-crinum  Highland Crinum   የደጋ ሊሊ       Crinum bambusetum
+      red-hot-poker    Red Hot Poker     ሹሹቤ          Kniphofia foliosa
+      sedum            Sedum             ሴደም          Sedum epidendrum
+      milk-thistle     Milk Thistle      አሜከላ         Silybum marianum
+
+    The page saves the flower on the phone (localStorage key
+    "ingida_flower"), so later scans show the same flower without ?flower.
+
+ 3) ASSIGNING FLOWERS FROM QUIZ ANSWERS
+    Our version scores each answer toward flowers and picks the highest.
+    Reference quiz + scoring: https://kybroni.github.io/ingida-ar/flowers/quest/
+    (see QUESTIONS in its source). Any logic works as long as it ends
+    with one of the six IDs above.
+
+ 4) NO FLOWER YET?
+    If someone opens the page with no ?flower and nothing saved, it
+    redirects to QUIZ_URL below. Change it to the ingida.com quest:
+      search this file for  kybroni.github.io/ingida-ar/flowers/quest/
+
+ 5) THE CARD
+    The AR is triggered by the FRONT of the white ingida card
+    (white with navy logo). The card PDF is in the repo:
+    github.com/kybroni/Ingida-ar  ->  flowers/card.pdf
+    The QR on the back should point to the quest on ingida.com.
+
+ 6) LINKS ON THE AR SCREEN
+    Instagram / TikTok (@ingidabet) / LinkedIn buttons: search for
+    instagram.com, tiktok.com, linkedin.com in this file to edit.
+
+ Test any flower:  .../ar/?flower=sedum
+=====================================================================
+-->
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
